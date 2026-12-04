@@ -161,16 +161,7 @@
   animation: wobble 2.4s ease-in-out infinite;
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 55%, transparent));
 }
-.rocket-body { fill: var(--text); }
-.rocket-window { fill: var(--teal); stroke: var(--violet); stroke-width: 2.5; }
-.rocket-fin { fill: var(--accent); }
-.rocket-flame {
-  fill: #ffb347;
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: flame .18s ease-in-out infinite alternate;
-}
-.rocket-flame--core { fill: #fff3c4; animation-duration: .13s; }
+/* Цвета частей ракеты — в components.css (ракета есть и в окне бронирования) */
 
 .route-steps { display: grid; gap: clamp(56px, 9vw, 140px); list-style: none; }
 .route-step {

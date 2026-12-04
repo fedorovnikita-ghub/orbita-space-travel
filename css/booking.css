@@ -1,0 +1,229 @@
+/* =========================================================
+   ORBITA — booking.css
+   Калькулятор полёта, итоговая карточка, форма заявки
+   ========================================================= */
+
+.page-hero--compact { padding-bottom: clamp(16px, 3vw, 32px); }
+.booking-section { padding-top: clamp(24px, 4vw, 40px); }
+
+/* Сетка: калькулятор и форма слева, итог — справа и «прилипает» при прокрутке */
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-areas:
+    "calc summary"
+    "form summary";
+  gap: 24px 32px;
+  align-items: start;
+}
+.booking-calc { grid-area: calc; display: grid; gap: 24px; }
+.booking-summary { grid-area: summary; position: sticky; top: calc(var(--header-h) + 16px); }
+.booking-form { grid-area: form; }
+
+/* ---------- Шаги ---------- */
+.booking-step { margin: 0; min-width: 0; }
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem);
+  font-weight: 700;
+}
+/* legend внутри fieldset не умеет float/flex во всех браузерах — делаем блоком на всю ширину */
+legend.step-title { float: left; width: 100%; }
+legend.step-title + * { clear: both; }
+.step-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: .95rem;
+}
+
+/* ---------- Выбор тура: карточки-радиокнопки ---------- */
+.tour-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.tour-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .3s, background-color .3s, transform .35s var(--ease-spring);
+}
+.tour-option:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); transform: translateY(-2px); }
+.tour-option input { position: absolute; opacity: 0; pointer-events: none; }
+.tour-option picture,
+.tour-option img { width: 64px; height: 48px; border-radius: 10px; object-fit: cover; }
+.tour-option-text { display: grid; min-width: 0; line-height: 1.3; }
+.tour-option-text b { font-size: .95rem; }
+.tour-option-text small { font-size: .8rem; color: var(--text-muted); }
+.tour-option-price { font-family: var(--font-display); font-size: .85rem; white-space: nowrap; }
+.tour-option:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.tour-option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Счётчик пассажиров ---------- */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+}
+.stepper .icon-btn { width: 40px; height: 40px; border-radius: 10px; }
+.stepper .icon-btn:disabled { opacity: .35; pointer-events: none; }
+.stepper-value {
+  min-width: 2ch;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.stepper-value.is-bump { animation: bump .45s var(--ease-spring); }
+
+/* ---------- Опции ---------- */
+.options-list { display: grid; gap: 10px; }
+.option-price { font-family: var(--font-display); font-size: .9rem; white-space: nowrap; }
+
+/* ---------- Итоговая карточка ---------- */
+.summary { padding: 28px; }
+.summary .eyebrow { margin-bottom: 10px; }
+.summary-tour { margin-bottom: 4px; font-size: 1.45rem; }
+.summary-date { margin-bottom: 18px; font-size: .9rem; color: var(--text-muted); }
+.summary-lines {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  list-style: none;
+  font-size: .9rem;
+}
+.summary-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  animation: line-in .4s var(--ease-out);
+}
+.summary-lines li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.summary-lines .is-discount { color: var(--teal); }
+@keyframes line-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+.promo { display: flex; gap: 8px; margin-top: 18px; }
+.promo .input { min-height: 42px; padding: 8px 14px; text-transform: uppercase; letter-spacing: .06em; }
+.promo .btn { width: auto; flex: none; }
+.promo-msg { min-height: 1.4em; margin: 8px 0 0; font-size: .82rem; }
+.promo-msg.is-ok { color: var(--teal); }
+.promo-msg.is-error { color: #ff5d6c; }
+.promo-msg button { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+.summary-total span { font-weight: 700; color: var(--text-muted); }
+.summary-total b {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(120deg, var(--text), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.summary-cta { width: 100%; }
+.summary-note { margin: 12px 0 0; font-size: .78rem; text-align: center; color: var(--text-muted); }
+
+/* ---------- Форма ---------- */
+.form-intro { margin-top: -8px; font-size: .9rem; }
+.option--consent { margin-top: 18px; }
+.option--consent + .field-error { display: block; margin-top: 6px; }
+.option--consent + .field-error:empty { display: none; }
+.form-submit { margin-top: 22px; }
+
+/* ---------- Окно успешной заявки ---------- */
+.success-dialog { text-align: center; overflow: hidden; }
+.success-dialog h2 { padding: 0; }
+.success-dialog .eyebrow { justify-content: center; }
+.success-dialog .eyebrow::before { display: none; }
+.success-note { font-size: .82rem; color: var(--text-muted); }
+.launch { position: relative; height: 150px; margin: -8px 0 12px; }
+.launch-rocket {
+  position: absolute;
+  left: 50%; bottom: 10px;
+  width: 44px;
+  margin-left: -22px;
+  overflow: visible;
+}
+.modal.is-open .launch-rocket { animation: liftoff 2.4s var(--ease-out) .3s both; }
+.launch-smoke {
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: 46px; height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  opacity: 0;
+}
+.modal.is-open .launch-smoke { animation: smoke 1.8s var(--ease-out) .35s both; }
+.modal.is-open .launch-smoke:nth-of-type(2) { --sx: -60px; animation-delay: .45s; }
+.modal.is-open .launch-smoke:nth-of-type(3) { --sx: 60px; animation-delay: .55s; }
+@keyframes liftoff {
+  0%   { transform: translateY(0); }
+  15%  { transform: translateY(2px) translateX(-1px); }
+  25%  { transform: translateY(0) translateX(1px); }
+  100% { transform: translateY(-260px); }
+}
+@keyframes smoke {
+  0%   { opacity: .9; transform: translate(0, 0) scale(.4); }
+  100% { opacity: 0;  transform: translate(var(--sx, 0), -10px) scale(2.2); }
+}
+
+/* =========================================================
+   Адаптивность
+   ========================================================= */
+@media (max-width: 1100px) {
+  .booking-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+  .tour-options { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "calc" "summary" "form";
+  }
+  .booking-summary { position: static; }
+  .tour-options { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .tour-options { grid-template-columns: 1fr; }
+  .tour-option { grid-template-columns: 56px 1fr auto; }
+  .tour-option picture, .tour-option img { width: 56px; height: 42px; }
+  .stepper { width: 100%; }
+  .summary { padding: 22px; }
+  .option { align-items: flex-start; }
+  .option .option-box { margin-top: 2px; }
+  .option-price { font-size: .8rem; }
+}
