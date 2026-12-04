@@ -143,7 +143,7 @@
 
   // Штамп за посещение текущей страницы (с небольшой задержкой, чтобы его заметили)
   const page = document.body.dataset.page;
-  if (page) setTimeout(() => earn(page), 1400);
+  if (page && !O.staticMode) setTimeout(() => earn(page), 1400);
 
   O.passport = { earn, isComplete, has: (id) => Boolean(state[id]), PROMO };
 })();

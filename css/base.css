@@ -484,3 +484,10 @@ p  { margin: 0 0 1em; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Статичный режим (?static) для импорта страниц в Figma ----------
+   Прячем плавающие элементы, которые в макете окажутся «посреди» страницы */
+.is-static .altimeter,
+.is-static .to-top,
+.is-static .scroll-progress,
+.is-static .toast-stack { display: none !important; }

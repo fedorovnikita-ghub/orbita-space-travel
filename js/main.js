@@ -8,7 +8,9 @@
   'use strict';
 
   const root = document.documentElement;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // В статичном режиме (?static, для импорта в Figma) ведём себя как при «уменьшить движение»
+  const staticMode = root.classList.contains('is-static');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || staticMode;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------- Безопасная работа с localStorage ---------- */
@@ -326,5 +328,5 @@
   }
 
   /* ---------- Общий доступ для других скриптов ---------- */
-  window.Orbita = { storage, toast, openModal, closeModal, reducedMotion, finePointer };
+  window.Orbita = { storage, toast, openModal, closeModal, reducedMotion, finePointer, staticMode };
 })();
