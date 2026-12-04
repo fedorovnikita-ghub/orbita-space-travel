@@ -222,3 +222,8 @@
   .flip-card { height: 300px; }
   .mission-stats div { padding: 18px; }
 }
+
+/* Статичный режим (?static) для импорта в Figma: плагин не понимает 3D-переворот
+   и кладёт обратную сторону поверх лицевой — показываем только лицевую */
+.is-static .flip-inner { transform-style: flat; transform: none !important; }
+.is-static .flip-back { display: none; }
