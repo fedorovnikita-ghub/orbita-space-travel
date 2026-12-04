@@ -153,3 +153,7 @@
 @media (max-width: 768px) {
   .page-hero-orbits { right: -45%; width: 520px; opacity: .45; }
 }
+
+@media (max-width: 560px) {
+  .page-hero-orbits { opacity: .28; }
+}

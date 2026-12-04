@@ -300,6 +300,23 @@
     }, duration);
   }
 
+  /* ---------- Аккордеон (открыт может быть только один пункт) ---------- */
+  document.querySelectorAll('[data-accordion]').forEach((acc) => {
+    const items = Array.from(acc.querySelectorAll('.acc-item'));
+    items.forEach((item) => {
+      const trigger = item.querySelector('.acc-trigger');
+      trigger.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        items.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+        });
+        item.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+  });
+
   /* ---------- Мелочи ---------- */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

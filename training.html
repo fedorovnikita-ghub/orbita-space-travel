@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подготовка — ORBITA</title>
+  <meta name="description" content="Подготовка к космическому полёту за 6 недель: программа, тренажёры, тест на готовность и ответы на частые вопросы.">
+  <meta name="theme-color" content="#070b1a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/training.css">
+</head>
+<body data-page="training">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <div class="space-bg" aria-hidden="true"><canvas data-stars></canvas></div>
+
+  <!-- ===== Шапка ===== -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="ORBITA — на главную">
+        <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="logo-planet" cx="22" cy="22" r="9.5"/>
+          <g transform="rotate(-24 22 22)">
+            <ellipse class="logo-ring" cx="22" cy="22" rx="19" ry="7"/>
+            <circle class="logo-sat" r="2.6">
+              <animateMotion dur="6s" repeatCount="indefinite" path="M41,22 A19,7 0 1,1 3,22 A19,7 0 1,1 41,22"/>
+            </circle>
+          </g>
+        </svg>
+        <span class="logo-text">ORBITA</span>
+      </a>
+
+      <nav class="nav" data-nav aria-label="Основное меню">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="destinations.html">Направления</a></li>
+          <li><a class="nav-link" href="training.html" aria-current="page">Подготовка</a></li>
+          <li><a class="nav-link" href="booking.html">Бронирование</a></li>
+          <li><a class="nav-link" href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn passport-btn" type="button" data-modal-open="passport-modal" aria-label="Космический паспорт: собранные штампы">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg>
+          <span data-passport-count>0/6</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn burger" type="button" data-burger aria-expanded="false" aria-controls="nav-list" aria-label="Открыть меню">
+          <span class="burger-lines"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Шапка страницы ===== -->
+    <section class="page-hero">
+      <svg class="page-hero-orbits" viewBox="0 0 600 600" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroCore" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#d9d2ff"/>
+            <stop offset=".55" stop-color="#8b6cff"/>
+            <stop offset="1" stop-color="#2a1a7a"/>
+          </radialGradient>
+        </defs>
+        <g>
+          <circle cx="300" cy="300" r="280"/>
+          <circle class="dot" cx="20" cy="300" r="7"/>
+        </g>
+        <g>
+          <circle cx="300" cy="300" r="190"/>
+          <circle class="dot dot--violet" cx="300" cy="490" r="10"/>
+        </g>
+        <circle class="core" cx="300" cy="300" r="70"/>
+      </svg>
+      <div class="container">
+        <ol class="breadcrumbs" aria-label="Вы здесь">
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Подготовка</li>
+        </ol>
+        <p class="eyebrow">Центр подготовки ORBITA</p>
+        <h1 data-split>От новичка до&nbsp;астронавта за&nbsp;<span class="accent-text">6&nbsp;недель</span></h1>
+        <p class="lead">Специальной физической формы не нужно. Мы научим всему, что пригодится в полёте: от работы со скафандром до действий в нештатной ситуации.</p>
+        <div class="hero-actions training-hero-actions">
+          <a class="btn btn-primary" href="#quiz">
+            Пройти тест на готовность
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#program">Смотреть программу</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Программа: вкладки по этапам ===== -->
+    <section class="section" id="program" aria-labelledby="program-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Программа</p>
+          <h2 id="program-title">Четыре этапа подготовки</h2>
+          <p class="lead">Каждый этап заканчивается зачётом. Переключайте вкладки, чтобы узнать, что вас ждёт.</p>
+        </div>
+
+        <div class="tabs card" data-tabs data-reveal>
+          <div class="tab-list" role="tablist" aria-label="Этапы подготовки">
+            <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">
+              <span class="tab-week">Недели 1–2</span>Теория
+            </button>
+            <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
+              <span class="tab-week">Неделя 3</span>Перегрузки
+            </button>
+            <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
+              <span class="tab-week">Недели 4–5</span>Невесомость
+            </button>
+            <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
+              <span class="tab-week">Неделя 6</span>Экзамен
+            </button>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <div class="panel-text">
+              <h3>Как устроен корабль и что делать, если что-то пошло не так</h3>
+              <p class="text-muted">Лекции ведут инженеры и действующие инструкторы. Без формул — только то, что нужно пассажиру.</p>
+              <ul class="check-list">
+                <li>Устройство корабля и систем жизнеобеспечения</li>
+                <li>Жизнь на борту: сон, еда, гигиена в невесомости</li>
+                <li>Действия при разгерметизации и пожаре</li>
+                <li>Основы орбитальной механики — почему корабль не падает</li>
+              </ul>
+            </div>
+            <dl class="panel-stats">
+              <div><dt>Лекций</dt><dd>40 часов</dd></div>
+              <div><dt>Где</dt><dd>Павлодар</dd></div>
+              <div><dt>Зачёт</dt><dd>Тест из 50 вопросов</dd></div>
+            </dl>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <div class="panel-text">
+              <h3>Привыкаем к перегрузкам взлёта и посадки</h3>
+              <p class="text-muted">Нагрузку увеличиваем постепенно — от лёгкой до той, что будет при старте.</p>
+              <ul class="check-list">
+                <li>Центрифуга: перегрузки до 4g под контролем врача</li>
+                <li>Вестибулярные тренировки на кресле Барани</li>
+                <li>Правильное дыхание и положение тела в кресле</li>
+              </ul>
+            </div>
+            <dl class="panel-stats">
+              <div><dt>Сеансов</dt><dd>8</dd></div>
+              <div><dt>Перегрузка</dt><dd>до 4g</dd></div>
+              <div><dt>Зачёт</dt><dd>Контрольное вращение</dd></div>
+            </dl>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <div class="panel-text">
+              <h3>Учимся двигаться, когда «низа» больше нет</h3>
+              <p class="text-muted">Самый весёлый этап — именно после него слушатели обычно перестают волноваться.</p>
+              <ul class="check-list">
+                <li>Параболические полёты: по 25 секунд невесомости за горку</li>
+                <li>Гидролаборатория: работа в скафандре под водой</li>
+                <li>Перемещение по макету станции</li>
+              </ul>
+            </div>
+            <dl class="panel-stats">
+              <div><dt>Парабол</dt><dd>30</dd></div>
+              <div><dt>Под водой</dt><dd>12 часов</dd></div>
+              <div><dt>Зачёт</dt><dd>Упражнение в скафандре</dd></div>
+            </dl>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+            <div class="panel-text">
+              <h3>Генеральная репетиция полёта</h3>
+              <p class="text-muted">Последние две недели проходят на Байконуре — вместе с вашим будущим экипажем.</p>
+              <ul class="check-list">
+                <li>Полный «полёт» на тренажёре корабля — от старта до посадки</li>
+                <li>Отработка нештатных ситуаций с экипажем</li>
+                <li>Итоговый экзамен и вручение допуска к полёту</li>
+              </ul>
+            </div>
+            <dl class="panel-stats">
+              <div><dt>Тренажёр</dt><dd>24 часа</dd></div>
+              <div><dt>Где</dt><dd>Байконур</dd></div>
+              <div><dt>Итог</dt><dd>Допуск к полёту</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Тренажёры ===== -->
+    <section class="section" aria-labelledby="sim-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Тренажёры</p>
+          <h2 id="sim-title">На чём вы будете тренироваться</h2>
+        </div>
+
+        <div class="sim-grid">
+          <article class="sim-card card card-hover" data-reveal style="--d: 0ms">
+            <div class="sim-visual sim-visual--centrifuge" aria-hidden="true">
+              <svg viewBox="0 0 200 160">
+                <circle class="sim-ring" cx="100" cy="80" r="58"/>
+                <g class="centrifuge-arm">
+                  <rect x="96" y="78" width="62" height="4" rx="2"/>
+                  <rect class="centrifuge-cabin" x="150" y="68" width="24" height="24" rx="7"/>
+                </g>
+                <circle class="centrifuge-hub" cx="100" cy="80" r="9"/>
+              </svg>
+            </div>
+            <h3>Центрифуга</h3>
+            <p class="text-muted">Кабина на 18‑метровом плече имитирует перегрузки старта.</p>
+            <span class="tag">до 4g</span>
+          </article>
+
+          <article class="sim-card card card-hover" data-reveal style="--d: 100ms">
+            <div class="sim-visual sim-visual--zero-g" aria-hidden="true">
+              <svg viewBox="0 0 200 160">
+                <g class="floater">
+                  <circle cx="100" cy="58" r="18" class="suit"/>
+                  <rect x="88" y="50" width="24" height="14" rx="7" class="visor"/>
+                  <rect x="84" y="74" width="32" height="38" rx="12" class="suit"/>
+                  <rect x="64" y="78" width="22" height="10" rx="5" class="suit"/>
+                  <rect x="114" y="78" width="22" height="10" rx="5" class="suit"/>
+                  <rect x="88" y="108" width="10" height="22" rx="5" class="suit"/>
+                  <rect x="102" y="108" width="10" height="22" rx="5" class="suit"/>
+                </g>
+                <circle class="drop" cx="40" cy="40" r="4"/>
+                <circle class="drop drop--2" cx="160" cy="120" r="3"/>
+                <circle class="drop drop--3" cx="150" cy="30" r="2.5"/>
+              </svg>
+            </div>
+            <h3>Параболический полёт</h3>
+            <p class="text-muted">Самолёт летит «горками», и на вершине каждой вы парите в салоне.</p>
+            <span class="tag">25 секунд невесомости</span>
+          </article>
+
+          <article class="sim-card card card-hover" data-reveal style="--d: 200ms">
+            <div class="sim-visual sim-visual--pool" aria-hidden="true">
+              <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+              <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+              <svg viewBox="0 0 200 160">
+                <path class="wave" d="M0 30 Q25 20 50 30 T100 30 T150 30 T200 30 T250 30 T300 30 T350 30 T400 30 V160 H0 Z"/>
+              </svg>
+            </div>
+            <h3>Гидролаборатория</h3>
+            <p class="text-muted">Бассейн глубиной 12 метров с макетом станции на дне.</p>
+            <span class="tag">12 часов под водой</span>
+          </article>
+
+          <article class="sim-card card card-hover" data-reveal style="--d: 300ms">
+            <div class="sim-visual sim-visual--console" aria-hidden="true">
+              <div class="console">
+                <span class="console-screen"><i></i></span>
+                <span class="console-lights">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+            </div>
+            <h3>Тренажёр корабля</h3>
+            <p class="text-muted">Точная копия кабины: те же кресла, пульты и звуки.</p>
+            <span class="tag">24 часа «полёта»</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Тест на готовность ===== -->
+    <section class="section" id="quiz" aria-labelledby="quiz-title">
+      <div class="container quiz-layout">
+        <div class="section-head quiz-intro" data-reveal="left">
+          <p class="eyebrow">Тест</p>
+          <h2 id="quiz-title">Готовы ли вы к&nbsp;полёту?</h2>
+          <p class="lead">Шесть вопросов о характере и привычках. В конце покажем вашу готовность и подберём подходящий тур.</p>
+          <p class="text-muted quiz-note">Это развлекательный тест, а не медицинское заключение. За прохождение — штамп в космический паспорт.</p>
+          <p class="quiz-last" data-quiz-last hidden></p>
+        </div>
+
+        <div class="quiz card" data-quiz data-reveal="right">
+          <!-- Экран вопроса -->
+          <div class="quiz-screen" data-quiz-question>
+            <div class="quiz-top">
+              <span class="quiz-step" data-quiz-step>Вопрос 1 из 6</span>
+              <button class="text-btn" type="button" data-quiz-back hidden>← Назад</button>
+            </div>
+            <div class="quiz-progress" aria-hidden="true"><span data-quiz-bar></span></div>
+            <fieldset class="quiz-body">
+              <legend class="quiz-question" data-quiz-text></legend>
+              <div class="quiz-options" data-quiz-options></div>
+            </fieldset>
+          </div>
+
+          <!-- Экран результата -->
+          <div class="quiz-screen quiz-result" data-quiz-result hidden>
+            <div class="result-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fill" cx="60" cy="60" r="52" data-ring/>
+              </svg>
+              <b data-result-percent>0%</b>
+            </div>
+            <p class="eyebrow" data-result-level></p>
+            <h3 data-result-title></h3>
+            <p class="text-muted" data-result-text></p>
+            <div class="result-tour">
+              <span class="tour-label">Рекомендуем тур</span>
+              <b data-result-tour></b>
+              <span class="text-muted" data-result-tour-meta></span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="booking.html" data-result-book>
+                Забронировать
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="destinations.html" data-result-more>Подробнее о туре</a>
+            </div>
+            <button class="text-btn" type="button" data-quiz-restart>Пройти заново</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Частые вопросы ===== -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Частые вопросы</h2>
+          <p class="lead">Не нашли ответ? <a class="link-inline" href="about.html#contact">Напишите нам</a> — ответим в течение дня.</p>
+        </div>
+
+        <div class="accordion" data-accordion data-reveal>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Нужна ли особая физическая форма?<span class="acc-icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p>Нет. Достаточно обычной бытовой активности — всё остальное дадут шесть недель подготовки. Перед стартом каждый слушатель проходит осмотр у наших врачей.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">С какого возраста можно лететь?<span class="acc-icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p>С 18 лет. Верхней границы нет: решение принимает комиссия по итогам подготовки. Самому старшему нашему туристу было 74 года.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Что будет, если я не сдам экзамен?<span class="acc-icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p>Экзамен можно пересдать через месяц — повторная подготовка бесплатна. Если полёт всё же не состоится, мы вернём 90&nbsp;% стоимости тура.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">Где проходит подготовка?<span class="acc-icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div><p>Первые четыре недели — в нашем центре в Павлодаре, последние две — на космодроме Байконур вместе с экипажем. Проживание входит в стоимость.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">Можно ли полететь вдвоём?<span class="acc-icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div><p>Да. При бронировании укажите двух пассажиров — вы попадёте в один экипаж и будете готовиться вместе.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Приглашение к бронированию ===== -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-band card" data-reveal>
+          <div>
+            <h2>Готовы начать подготовку?</h2>
+            <p class="text-muted">Ближайший набор в группу стартует через месяц.</p>
+          </div>
+          <a class="btn btn-primary" href="booking.html">
+            Забронировать место
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Подвал ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="ORBITA — на главную">
+          <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="logo-planet" cx="22" cy="22" r="9.5"/>
+            <g transform="rotate(-24 22 22)">
+              <ellipse class="logo-ring" cx="22" cy="22" rx="19" ry="7"/>
+              <circle class="logo-sat" r="2.6">
+                <animateMotion dur="6s" repeatCount="indefinite" path="M41,22 A19,7 0 1,1 3,22 A19,7 0 1,1 41,22"/>
+              </circle>
+            </g>
+          </svg>
+          <span class="logo-text">ORBITA</span>
+        </a>
+        <p>Агентство космических путешествий. Старт — с Байконура, финиш — там, где вы захотите.</p>
+      </div>
+
+      <nav aria-label="Разделы сайта">
+        <h2 class="footer-title">Разделы</h2>
+        <ul class="footer-list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="destinations.html">Направления</a></li>
+          <li><a href="training.html">Подготовка</a></li>
+          <li><a href="booking.html">Бронирование</a></li>
+          <li><a href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-title">Контакты</h2>
+        <ul class="footer-list">
+          <li><address>Казахстан, г. Павлодар,<br>ул. Орбитальная, 7</address></li>
+          <li><a href="tel:+77000000000">+7 (700) 000-00-00</a></li>
+          <li><a href="mailto:hello@orbita.example">hello@orbita.example</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Мы в сети</h2>
+        <ul class="footer-list">
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> ORBITA. Учебный проект: компания, цены и миссии вымышлены.</span>
+      <button class="text-btn" type="button" data-modal-open="passport-modal">Мой космический паспорт</button>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" type="button" data-to-top aria-label="Наверх">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/passport.js" defer></script>
+  <script src="js/stars.js" defer></script>
+  <script src="js/training.js" defer></script>
+</body>
+</html>
