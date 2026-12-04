@@ -157,17 +157,12 @@ legend.step-title + * { clear: both; }
 
 /* ---------- Форма ---------- */
 .form-intro { margin-top: -8px; font-size: .9rem; }
-.option--consent { margin-top: 18px; }
-.option--consent + .field-error { display: block; margin-top: 6px; }
-.option--consent + .field-error:empty { display: none; }
-.form-submit { margin-top: 22px; }
 
 /* ---------- Окно успешной заявки ---------- */
 .success-dialog { text-align: center; overflow: hidden; }
 .success-dialog h2 { padding: 0; }
 .success-dialog .eyebrow { justify-content: center; }
 .success-dialog .eyebrow::before { display: none; }
-.success-note { font-size: .82rem; color: var(--text-muted); }
 .launch { position: relative; height: 150px; margin: -8px 0 12px; }
 .launch-rocket {
   position: absolute;

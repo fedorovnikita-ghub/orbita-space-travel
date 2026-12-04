@@ -476,3 +476,10 @@ textarea.input { min-height: 110px; resize: vertical; }
   .field-row { grid-template-columns: 1fr; }
 }
 .req { color: var(--accent); }
+
+/* Согласие, кнопка отправки и пометка об учебном проекте — общие для всех форм */
+.option--consent { margin-top: 18px; }
+.option--consent + .field-error { display: block; margin-top: 6px; }
+.option--consent + .field-error:empty { display: none; }
+.form-submit { margin-top: 22px; }
+.success-note { font-size: .82rem; color: var(--text-muted); }

@@ -122,6 +122,7 @@ p  { margin: 0 0 1em; }
 }
 
 .section { position: relative; padding-block: clamp(64px, 9vw, 128px); }
+.section--tight { padding-block: clamp(32px, 5vw, 64px); }
 
 .section-head { max-width: 660px; margin-bottom: clamp(32px, 5vw, 56px); }
 .section-head--center { margin-inline: auto; text-align: center; }

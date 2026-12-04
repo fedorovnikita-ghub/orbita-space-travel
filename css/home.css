@@ -331,7 +331,6 @@
 .price { font-family: var(--font-display); font-size: 1.05rem; }
 
 /* ---------- Цифры ---------- */
-.section--tight { padding-block: clamp(32px, 5vw, 64px); }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
