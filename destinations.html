@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Направления — ORBITA</title>
+  <meta name="description" content="Каталог космических туров ORBITA: суборбитальный полёт, орбита Земли, облёт Луны, лунная база и экспедиции к Марсу.">
+  <meta name="theme-color" content="#070b1a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/destinations.css">
+</head>
+<body data-page="destinations">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <div class="space-bg" aria-hidden="true"><canvas data-stars></canvas></div>
+
+  <!-- ===== Шапка ===== -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="ORBITA — на главную">
+        <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="logo-planet" cx="22" cy="22" r="9.5"/>
+          <g transform="rotate(-24 22 22)">
+            <ellipse class="logo-ring" cx="22" cy="22" rx="19" ry="7"/>
+            <circle class="logo-sat" r="2.6">
+              <animateMotion dur="6s" repeatCount="indefinite" path="M41,22 A19,7 0 1,1 3,22 A19,7 0 1,1 41,22"/>
+            </circle>
+          </g>
+        </svg>
+        <span class="logo-text">ORBITA</span>
+      </a>
+
+      <nav class="nav" data-nav aria-label="Основное меню">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="destinations.html" aria-current="page">Направления</a></li>
+          <li><a class="nav-link" href="training.html">Подготовка</a></li>
+          <li><a class="nav-link" href="booking.html">Бронирование</a></li>
+          <li><a class="nav-link" href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn passport-btn" type="button" data-modal-open="passport-modal" aria-label="Космический паспорт: собранные штампы">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg>
+          <span data-passport-count>0/6</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn burger" type="button" data-burger aria-expanded="false" aria-controls="nav-list" aria-label="Открыть меню">
+          <span class="burger-lines"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Шапка страницы ===== -->
+    <section class="page-hero">
+      <svg class="page-hero-orbits" viewBox="0 0 600 600" aria-hidden="true">
+        <defs>
+          <radialGradient id="heroCore" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#8fe3ff"/>
+            <stop offset=".55" stop-color="#2a7fd0"/>
+            <stop offset="1" stop-color="#0f2f66"/>
+          </radialGradient>
+        </defs>
+        <g>
+          <circle cx="300" cy="300" r="280"/>
+          <circle class="dot" cx="580" cy="300" r="7"/>
+        </g>
+        <g>
+          <circle cx="300" cy="300" r="190"/>
+          <circle class="dot dot--violet" cx="300" cy="110" r="10"/>
+        </g>
+        <circle class="core" cx="300" cy="300" r="70"/>
+      </svg>
+      <div class="container">
+        <ol class="breadcrumbs" aria-label="Вы здесь">
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Направления</li>
+        </ol>
+        <p class="eyebrow">Каталог туров</p>
+        <h1 data-split>Выберите свой <span class="accent-text">горизонт</span></h1>
+        <p class="lead">Семь маршрутов — от одиннадцати минут за линией Кармана до экспедиции на Марс. Отфильтруйте по направлению и бюджету, а подробности откроются в карточке тура.</p>
+      </div>
+    </section>
+
+    <!-- ===== Каталог ===== -->
+    <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="catalog-title">Каталог туров</h2>
+
+        <div class="catalog-toolbar card" data-reveal>
+          <div class="chips" role="group" aria-label="Направление">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Все <span class="chip-count">7</span></button>
+            <button class="chip" type="button" data-filter="orbit" aria-pressed="false">Околоземные <span class="chip-count">3</span></button>
+            <button class="chip" type="button" data-filter="moon" aria-pressed="false">Луна <span class="chip-count">2</span></button>
+            <button class="chip" type="button" data-filter="mars" aria-pressed="false">Марс <span class="chip-count">2</span></button>
+          </div>
+
+          <div class="range catalog-budget">
+            <div class="range-head">
+              <label for="budget">Бюджет</label>
+              <output for="budget" data-budget-output>любой</output>
+            </div>
+            <input type="range" id="budget" min="100000" max="5000000" step="100000" value="5000000" data-budget>
+          </div>
+
+          <label class="select catalog-sort">
+            <span class="visually-hidden">Сортировка</span>
+            <select data-sort>
+              <option value="popular">Сначала популярные</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="duration-asc">Сначала короче</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="catalog-found" aria-live="polite">Найдено туров: <b data-found>7</b></p>
+
+        <div class="tour-grid" data-tour-grid>
+          <article class="tour-card" id="tour-karman" data-tour="karman" data-category="orbit" data-price="120000" data-duration="1" data-popularity="3" data-reveal style="--d: 0ms">
+            <div class="tour-media">
+              <picture>
+                <source type="image/webp" srcset="img/photos/karman-480.webp 480w, img/photos/karman-800.webp 800w, img/photos/karman-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 384px">
+                <img src="img/photos/karman-800.jpg" alt="Тонкая полоска атмосферы над ночной Землёй — вид с орбиты" width="800" height="533" decoding="async">
+              </picture>
+              <span class="tour-badge">Новичкам</span>
+            </div>
+            <div class="tour-body">
+              <span class="tour-cat tour-cat--orbit">Околоземные</span>
+              <h3>Прыжок Кармана</h3>
+              <p class="text-muted">Суборбитальный полёт за линию Кармана: четыре минуты невесомости и чёрное небо посреди дня.</p>
+              <ul class="tour-facts">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 день</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Нагрузка: <span class="load-meter" aria-label="средняя"><i class="on"></i><i class="on"></i><i></i></span></li>
+              </ul>
+              <div class="tour-foot">
+                <span class="price">$120 000</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-open="karman">Подробнее</button>
+              </div>
+            </div>
+          </article>
+          <article class="tour-card" id="tour-orbit3" data-tour="orbit3" data-category="orbit" data-price="250000" data-duration="3" data-popularity="1" data-reveal style="--d: 100ms">
+            <div class="tour-media">
+              <picture>
+                <source type="image/webp" srcset="img/photos/orbit-480.webp 480w, img/photos/orbit-800.webp 800w, img/photos/orbit-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 384px">
+                <img src="img/photos/orbit-800.jpg" alt="Полярное сияние над огнями городов, снятое с Международной космической станции" width="800" height="533" decoding="async">
+              </picture>
+              <span class="tour-badge">Хит</span>
+            </div>
+            <div class="tour-body">
+              <span class="tour-cat tour-cat--orbit">Околоземные</span>
+              <h3>Орбита‑3</h3>
+              <p class="text-muted">Три дня на корабле, 48 витков вокруг Земли и полярные сияния прямо за иллюминатором.</p>
+              <ul class="tour-facts">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 дня</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Нагрузка: <span class="load-meter" aria-label="средняя"><i class="on"></i><i class="on"></i><i></i></span></li>
+              </ul>
+              <div class="tour-foot">
+                <span class="price">$250 000</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-open="orbit3">Подробнее</button>
+              </div>
+            </div>
+          </article>
+          <article class="tour-card" id="tour-alpha" data-tour="alpha" data-category="orbit" data-price="780000" data-duration="10" data-popularity="4" data-reveal style="--d: 200ms">
+            <div class="tour-media">
+              <picture>
+                <source type="image/webp" srcset="img/photos/station-480.webp 480w, img/photos/station-800.webp 800w, img/photos/station-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 384px">
+                <img src="img/photos/station-800.jpg" alt="Орбитальная станция на фоне Земли" width="800" height="533" decoding="async">
+              </picture>
+            </div>
+            <div class="tour-body">
+              <span class="tour-cat tour-cat--orbit">Околоземные</span>
+              <h3>Станция «Альфа»</h3>
+              <p class="text-muted">Десять дней на орбитальной станции: своя каюта, опыты с экипажем и выход в открытый космос по желанию.</p>
+              <ul class="tour-facts">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10 дней</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Нагрузка: <span class="load-meter" aria-label="средняя"><i class="on"></i><i class="on"></i><i></i></span></li>
+              </ul>
+              <div class="tour-foot">
+                <span class="price">$780 000</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-open="alpha">Подробнее</button>
+              </div>
+            </div>
+          </article>
+          <article class="tour-card" id="tour-flyby" data-tour="flyby" data-category="moon" data-price="1200000" data-duration="8" data-popularity="2" data-reveal style="--d: 0ms">
+            <div class="tour-media">
+              <picture>
+                <source type="image/webp" srcset="img/photos/earthrise-480.webp 480w, img/photos/earthrise-800.webp 800w, img/photos/earthrise-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 384px">
+                <img src="img/photos/earthrise-800.jpg" alt="Земля поднимается над лунным горизонтом" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="tour-badge">Хит сезона</span>
+            </div>
+            <div class="tour-body">
+              <span class="tour-cat tour-cat--moon">Луна</span>
+              <h3>Облёт Луны</h3>
+              <p class="text-muted">Обратная сторона Луны и «восход Земли» — тот самый вид, который в 1968 году увидел экипаж «Аполлона‑8».</p>
+              <ul class="tour-facts">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 дней</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Нагрузка: <span class="load-meter" aria-label="средняя"><i class="on"></i><i class="on"></i><i></i></span></li>
+              </ul>
+              <div class="tour-foot">
+                <span class="price">$1,2 млн</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-open="flyby">Подробнее</button>
+              </div>
+            </div>
+          </article>
+          <article class="tour-card" id="tour-selena" data-tour="selena" data-category="moon" data-price="2800000" data-duration="21" data-popularity="5" data-reveal style="--d: 100ms">
+            <div class="tour-media">
+              <picture>
+                <source type="image/webp" srcset="img/photos/moonwalk-480.webp 480w, img/photos/moonwalk-800.webp 800w, img/photos/moonwalk-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 384px">
+                <img src="img/photos/moonwalk-800.jpg" alt="Астронавт в скафандре на поверхности Луны" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="tour-body">
+              <span class="tour-cat tour-cat--moon">Луна</span>
+              <h3>База «Селена»</h3>
+              <p class="text-muted">Высадка на Луну, прогулки в скафандре и неделя на базе у кратера Шеклтон.</p>
+              <ul class="tour-facts">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>21 день</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Нагрузка: <span class="load-meter" aria-label="высокая"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+              </ul>
+              <div class="tour-foot">
+                <span class="price">$2,8 млн</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-open="selena">Подробнее</button>
+              </div>
+            </div>
+          </article>
+          <article class="tour-card" id="tour-phobos" data-tour="phobos" data-category="mars" data-price="3600000" data-duration="330" data-popularity="7" data-reveal style="--d: 200ms">
+            <div class="tour-media">
+              <picture>
+                <source type="image/webp" srcset="img/photos/phobos-480.webp 480w, img/photos/phobos-800.webp 800w, img/photos/phobos-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 384px">
+                <img src="img/photos/phobos-800.jpg" alt="Спутник Марса Фобос с крупным кратером Стикни" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="tour-body">
+              <span class="tour-cat tour-cat--mars">Марс</span>
+              <h3>Фобос и Деймос</h3>
+              <p class="text-muted">Облёт спутников Марса без посадки на планету. Кратер Стикни — в нескольких километрах от иллюминатора.</p>
+              <ul class="tour-facts">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 месяцев</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Нагрузка: <span class="load-meter" aria-label="высокая"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+              </ul>
+              <div class="tour-foot">
+                <span class="price">$3,6 млн</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-open="phobos">Подробнее</button>
+              </div>
+            </div>
+          </article>
+          <article class="tour-card" id="tour-ares" data-tour="ares" data-category="mars" data-price="4900000" data-duration="420" data-popularity="6" data-reveal style="--d: 0ms">
+            <div class="tour-media">
+              <picture>
+                <source type="image/webp" srcset="img/photos/mars-sunset-480.webp 480w, img/photos/mars-sunset-800.webp 800w, img/photos/mars-sunset-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 384px">
+                <img src="img/photos/mars-sunset-800.jpg" alt="Голубоватый закат над кратером Гейла на Марсе" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="tour-badge">Экспедиция</span>
+            </div>
+            <div class="tour-body">
+              <span class="tour-cat tour-cat--mars">Марс</span>
+              <h3>Экспедиция «Арес‑1»</h3>
+              <p class="text-muted">Перелёт к Марсу, полгода на базе «Арес‑1» и голубые закаты над кратером Гейла.</p>
+              <ul class="tour-facts">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>14 месяцев</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Нагрузка: <span class="load-meter" aria-label="высокая"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+              </ul>
+              <div class="tour-foot">
+                <span class="price">$4,9 млн</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-open="ares">Подробнее</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="catalog-empty card" data-empty hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
+          <h3>Под такой бюджет туров пока нет</h3>
+          <p class="text-muted">Попробуйте увеличить бюджет или выбрать другое направление.</p>
+          <button class="btn btn-primary btn-sm" type="button" data-reset-filters>Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Галерея ===== -->
+    <section class="section" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Галерея</p>
+          <h2 id="gallery-title">Космос глазами камер</h2>
+          <p class="lead">Настоящие снимки NASA — так выглядят места, куда мы летаем. Нажмите на фото, чтобы открыть его на весь экран.</p>
+        </div>
+
+        <ul class="gallery" data-gallery>
+          <li class="gallery-item gallery-item--big" data-reveal="zoom" style="--d: 0ms">
+            <button class="gallery-btn" type="button" data-gallery-index="0" data-full="img/photos/baikonur-launch-1600.webp" data-title="Старт «Союза» с Байконура" data-credit="NASA/Bill Ingalls" aria-label="Открыть фото: Старт «Союза» с Байконура">
+              <picture>
+                <source type="image/webp" srcset="img/photos/baikonur-launch-480.webp 480w, img/photos/baikonur-launch-800.webp 800w, img/photos/baikonur-launch-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 600px">
+                <img src="img/photos/baikonur-launch-800.jpg" alt="Старт «Союза» с Байконура" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Старт «Союза» с Байконура</b><small>Фото: NASA/Bill Ingalls</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 80ms">
+            <button class="gallery-btn" type="button" data-gallery-index="1" data-full="img/photos/earthrise-1600.webp" data-title="«Восход Земли» над Луной, 1968" data-credit="NASA/William Anders" aria-label="Открыть фото: «Восход Земли» над Луной, 1968">
+              <picture>
+                <source type="image/webp" srcset="img/photos/earthrise-480.webp 480w, img/photos/earthrise-800.webp 800w, img/photos/earthrise-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/earthrise-800.jpg" alt="«Восход Земли» над Луной, 1968" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>«Восход Земли» над Луной, 1968</b><small>Фото: NASA/William Anders</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 160ms">
+            <button class="gallery-btn" type="button" data-gallery-index="2" data-full="img/photos/orbit-1600.webp" data-title="Полярное сияние над Центральной Азией" data-credit="NASA/Chris Williams" aria-label="Открыть фото: Полярное сияние над Центральной Азией">
+              <picture>
+                <source type="image/webp" srcset="img/photos/orbit-480.webp 480w, img/photos/orbit-800.webp 800w, img/photos/orbit-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/orbit-800.jpg" alt="Полярное сияние над Центральной Азией" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Полярное сияние над Центральной Азией</b><small>Фото: NASA/Chris Williams</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 240ms">
+            <button class="gallery-btn" type="button" data-gallery-index="3" data-full="img/photos/moonwalk-1600.webp" data-title="Прогулка по Луне, «Аполлон‑11»" data-credit="NASA" aria-label="Открыть фото: Прогулка по Луне, «Аполлон‑11»">
+              <picture>
+                <source type="image/webp" srcset="img/photos/moonwalk-480.webp 480w, img/photos/moonwalk-800.webp 800w, img/photos/moonwalk-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/moonwalk-800.jpg" alt="Прогулка по Луне, «Аполлон‑11»" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Прогулка по Луне, «Аполлон‑11»</b><small>Фото: NASA</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 0ms">
+            <button class="gallery-btn" type="button" data-gallery-index="4" data-full="img/photos/station-1600.webp" data-title="Международная космическая станция" data-credit="NASA" aria-label="Открыть фото: Международная космическая станция">
+              <picture>
+                <source type="image/webp" srcset="img/photos/station-480.webp 480w, img/photos/station-800.webp 800w, img/photos/station-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/station-800.jpg" alt="Международная космическая станция" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Международная космическая станция</b><small>Фото: NASA</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 80ms">
+            <button class="gallery-btn" type="button" data-gallery-index="5" data-full="img/photos/phobos-1600.webp" data-title="Фобос — спутник Марса" data-credit="NASA/JPL-Caltech/University of Arizona" aria-label="Открыть фото: Фобос — спутник Марса">
+              <picture>
+                <source type="image/webp" srcset="img/photos/phobos-480.webp 480w, img/photos/phobos-800.webp 800w, img/photos/phobos-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/phobos-800.jpg" alt="Фобос — спутник Марса" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Фобос — спутник Марса</b><small>Фото: NASA/JPL-Caltech/University of Arizona</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 160ms">
+            <button class="gallery-btn" type="button" data-gallery-index="6" data-full="img/photos/karman-1600.webp" data-title="Свечение атмосферы над горизонтом" data-credit="NASA" aria-label="Открыть фото: Свечение атмосферы над горизонтом">
+              <picture>
+                <source type="image/webp" srcset="img/photos/karman-480.webp 480w, img/photos/karman-800.webp 800w, img/photos/karman-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/karman-800.jpg" alt="Свечение атмосферы над горизонтом" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Свечение атмосферы над горизонтом</b><small>Фото: NASA</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 240ms">
+            <button class="gallery-btn" type="button" data-gallery-index="7" data-full="img/photos/spacewalk-1600.webp" data-title="Первый выход в космос без страховки" data-credit="NASA" aria-label="Открыть фото: Первый выход в космос без страховки">
+              <picture>
+                <source type="image/webp" srcset="img/photos/spacewalk-480.webp 480w, img/photos/spacewalk-800.webp 800w, img/photos/spacewalk-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/spacewalk-800.jpg" alt="Первый выход в космос без страховки" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Первый выход в космос без страховки</b><small>Фото: NASA</small></span>
+            </button>
+          </li>
+          <li class="gallery-item" data-reveal="zoom" style="--d: 0ms">
+            <button class="gallery-btn" type="button" data-gallery-index="8" data-full="img/photos/mars-sunset-1600.webp" data-title="Голубой закат на Марсе" data-credit="NASA/JPL-Caltech/MSSS/Texas A&amp;M Univ." aria-label="Открыть фото: Голубой закат на Марсе">
+              <picture>
+                <source type="image/webp" srcset="img/photos/mars-sunset-480.webp 480w, img/photos/mars-sunset-800.webp 800w, img/photos/mars-sunset-1200.webp 1200w" sizes="(max-width: 640px) 50vw, 300px">
+                <img src="img/photos/mars-sunset-800.jpg" alt="Голубой закат на Марсе" width="800" height="533" loading="lazy" decoding="async">
+              </picture>
+              <span class="gallery-caption"><b>Голубой закат на Марсе</b><small>Фото: NASA/JPL-Caltech/MSSS/Texas A&amp;M Univ.</small></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Приглашение пройти тест ===== -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-band card" data-reveal>
+          <div>
+            <h2>Не можете выбрать?</h2>
+            <p class="text-muted">Пройдите тест на готовность — подскажем, какой маршрут вам по силам.</p>
+          </div>
+          <a class="btn btn-primary" href="training.html#quiz">
+            Пройти тест
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Окно с подробностями тура ===== -->
+  <div class="modal" id="tour-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog tour-dialog" role="dialog" aria-modal="true" aria-labelledby="tour-modal-title">
+      <button class="icon-btn modal-close" type="button" data-modal-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="tour-dialog-media" data-tm-media></div>
+      <div class="tour-dialog-body">
+        <span class="tour-cat" data-tm-cat></span>
+        <h2 id="tour-modal-title" data-tm-title></h2>
+        <p class="text-muted" data-tm-lead></p>
+        <dl class="tour-dialog-facts" data-tm-facts></dl>
+        <h3>Программа</h3>
+        <ol class="tour-program" data-tm-program></ol>
+        <h3>Включено в стоимость</h3>
+        <ul class="tour-included" data-tm-included></ul>
+        <div class="tour-dialog-foot">
+          <span class="price" data-tm-price></span>
+          <a class="btn btn-primary" href="booking.html" data-tm-book>
+            Забронировать
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Просмотр фото на весь экран ===== -->
+  <div class="modal lightbox" id="lightbox" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+      <button class="icon-btn lightbox-close" type="button" data-modal-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <figure class="lightbox-figure" data-lb-figure>
+        <img data-lb-img src="" alt="">
+        <figcaption>
+          <b data-lb-title></b>
+          <span data-lb-credit></span>
+          <span class="lightbox-counter" data-lb-counter></span>
+        </figcaption>
+      </figure>
+      <button class="icon-btn lightbox-nav lightbox-nav--prev" type="button" data-lb-prev aria-label="Предыдущее фото">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="icon-btn lightbox-nav lightbox-nav--next" type="button" data-lb-next aria-label="Следующее фото">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Подвал ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="ORBITA — на главную">
+          <svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="logo-planet" cx="22" cy="22" r="9.5"/>
+            <g transform="rotate(-24 22 22)">
+              <ellipse class="logo-ring" cx="22" cy="22" rx="19" ry="7"/>
+              <circle class="logo-sat" r="2.6">
+                <animateMotion dur="6s" repeatCount="indefinite" path="M41,22 A19,7 0 1,1 3,22 A19,7 0 1,1 41,22"/>
+              </circle>
+            </g>
+          </svg>
+          <span class="logo-text">ORBITA</span>
+        </a>
+        <p>Агентство космических путешествий. Старт — с Байконура, финиш — там, где вы захотите.</p>
+      </div>
+
+      <nav aria-label="Разделы сайта">
+        <h2 class="footer-title">Разделы</h2>
+        <ul class="footer-list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="destinations.html">Направления</a></li>
+          <li><a href="training.html">Подготовка</a></li>
+          <li><a href="booking.html">Бронирование</a></li>
+          <li><a href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-title">Контакты</h2>
+        <ul class="footer-list">
+          <li><address>Казахстан, г. Павлодар,<br>ул. Орбитальная, 7</address></li>
+          <li><a href="tel:+77000000000">+7 (700) 000-00-00</a></li>
+          <li><a href="mailto:hello@orbita.example">hello@orbita.example</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Мы в сети</h2>
+        <ul class="footer-list">
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> ORBITA. Учебный проект: компания, цены и миссии вымышлены.</span>
+      <button class="text-btn" type="button" data-modal-open="passport-modal">Мой космический паспорт</button>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" type="button" data-to-top aria-label="Наверх">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/passport.js" defer></script>
+  <script src="js/stars.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+</body>
+</html>

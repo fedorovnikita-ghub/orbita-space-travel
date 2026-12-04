@@ -1,0 +1,155 @@
+/* =========================================================
+   ORBITA — pages.css
+   Общие стили внутренних страниц: шапка страницы, «хлебные
+   крошки», формы-фильтры (чипы, select, ползунок), полоса CTA
+   ========================================================= */
+
+/* ---------- Шапка страницы ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--header-h) + clamp(48px, 8vw, 96px)) 0 clamp(32px, 5vw, 64px);
+}
+.page-hero h1 { max-width: 15ch; }
+.page-hero .lead { max-width: 40rem; margin-bottom: 0; }
+.page-hero-orbits {
+  position: absolute;
+  top: 50%;
+  right: -8%;
+  z-index: -1;
+  width: min(62vw, 640px);
+  transform: translateY(-50%);
+  overflow: visible;
+  opacity: .7;
+  pointer-events: none;
+}
+.page-hero-orbits g { transform-origin: 300px 300px; animation: spin 90s linear infinite; }
+.page-hero-orbits g:nth-child(2) { animation-duration: 60s; animation-direction: reverse; }
+.page-hero-orbits circle { fill: none; stroke: var(--text); stroke-opacity: .14; stroke-width: 1.2; stroke-dasharray: 3 8; }
+.page-hero-orbits .dot { fill: var(--accent); stroke: none; }
+.page-hero-orbits .dot--violet { fill: var(--violet); }
+.page-hero-orbits .core { fill: url(#heroCore); stroke: none; opacity: .9; }
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  list-style: none;
+  font-size: .85rem;
+  color: var(--text-muted);
+}
+.breadcrumbs li + li::before { content: "/"; margin-right: 8px; opacity: .5; }
+.breadcrumbs a { transition: color .3s; }
+.breadcrumbs a:hover { color: var(--accent); }
+
+/* ---------- Чипы-фильтры ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: .92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .3s, color .3s, border-color .3s, transform .35s var(--ease-spring);
+}
+.chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.chip-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.chip[aria-pressed="true"] .chip-count { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- Выпадающий список ---------- */
+.select { position: relative; display: inline-block; }
+.select::after {
+  content: "";
+  position: absolute;
+  top: 50%; right: 18px;
+  width: 8px; height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.select select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 42px;
+  padding: 8px 44px 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .3s;
+}
+.select select:hover,
+.select select:focus-visible { border-color: var(--accent); }
+
+/* ---------- Ползунок ---------- */
+.range { display: grid; gap: 8px; }
+.range-head { display: flex; justify-content: space-between; gap: 12px; font-size: .85rem; color: var(--text-muted); }
+.range-head output { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.range input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) var(--fill, 100%), var(--surface-strong) var(--fill, 100%));
+  cursor: pointer;
+}
+.range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  transition: transform .25s var(--ease-spring);
+}
+.range input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  transition: transform .25s var(--ease-spring);
+}
+.range input[type="range"]::-moz-range-track { background: transparent; }
+.range input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.25); }
+.range input[type="range"]:active::-moz-range-thumb { transform: scale(1.25); }
+
+/* ---------- Полоса-приглашение внизу страниц ---------- */
+.cta-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+}
+.cta-band h2 { margin: 0 0 6px; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem); }
+.cta-band p { margin: 0; }
+
+@media (max-width: 768px) {
+  .page-hero-orbits { right: -45%; width: 520px; opacity: .45; }
+}

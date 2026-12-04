@@ -1,0 +1,320 @@
+/* =========================================================
+   ORBITA — destinations.css
+   Каталог туров, окно тура, галерея, просмотр фото
+   ========================================================= */
+
+/* ---------- Панель фильтров ---------- */
+.catalog { padding-top: clamp(16px, 3vw, 32px); }
+.catalog-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 1fr) auto;
+  align-items: center;
+  gap: 20px 32px;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+}
+.catalog-budget { max-width: 360px; width: 100%; justify-self: end; }
+.catalog-found { margin: 24px 0 18px; font-size: .92rem; color: var(--text-muted); }
+.catalog-found b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- Карточки туров ---------- */
+.tour-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), border-color .4s, box-shadow .5s;
+}
+.tour-card[hidden] { display: none; }
+.tour-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  box-shadow: var(--shadow);
+}
+.tour-media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--bg-2); }
+.tour-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out), filter .6s;
+}
+.tour-card:hover .tour-media img { transform: scale(1.08); }
+.tour-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 7, 20, .55), transparent 45%);
+  pointer-events: none;
+}
+.tour-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.tour-body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 22px 24px 24px; }
+.tour-body h3 { margin: 2px 0 0; }
+.tour-body p { margin: 0; }
+
+.tour-cat {
+  align-self: flex-start;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.tour-cat--moon { color: var(--violet); }
+.tour-cat--mars { color: var(--accent); }
+
+.tour-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 6px;
+  list-style: none;
+  font-size: .86rem;
+  color: var(--text-muted);
+}
+.tour-facts li { display: inline-flex; align-items: center; gap: 6px; }
+.tour-facts svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.load-meter { display: inline-flex; gap: 3px; margin-left: 2px; }
+.load-meter i { width: 6px; height: 12px; border-radius: 2px; background: var(--surface-strong); border: 1px solid var(--border); }
+.load-meter i.on { background: var(--accent); border-color: var(--accent); }
+
+.tour-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.tour-foot .btn { width: auto; }
+.price { font-family: var(--font-display); font-size: 1.08rem; }
+
+.catalog-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 520px;
+  margin: 8px auto 0;
+  text-align: center;
+}
+.catalog-empty[hidden] { display: none; }
+.catalog-empty svg { width: 48px; height: 48px; margin-bottom: 8px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+.catalog-empty h3 { margin: 0; }
+.catalog-empty .btn { width: auto; margin-top: 10px; }
+
+/* ---------- Окно с подробностями тура ---------- */
+.tour-dialog { width: min(100%, 760px); padding: 0; }
+.tour-dialog .modal-close { z-index: 2; background: var(--surface-solid); }
+.tour-dialog-media { aspect-ratio: 16 / 7; overflow: hidden; background: var(--bg-2); }
+.tour-dialog-media img { width: 100%; height: 100%; object-fit: cover; }
+.tour-dialog-body { padding: clamp(22px, 4vw, 36px); }
+.tour-dialog-body h2 { margin-top: 8px; }
+.tour-dialog-body h3 { margin: 26px 0 12px; font-size: 1rem; }
+.tour-dialog-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 0;
+}
+.tour-dialog-facts div { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.tour-dialog-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.tour-dialog-facts dd { margin: 2px 0 0; font-weight: 700; }
+
+.tour-program { display: grid; gap: 10px; list-style: none; counter-reset: step; }
+.tour-program li { position: relative; padding-left: 40px; counter-increment: step; }
+.tour-program li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0;
+  display: grid;
+  place-items: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.tour-included { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; list-style: none; }
+.tour-included li { position: relative; padding-left: 24px; }
+.tour-included li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: .45em;
+  width: 12px; height: 7px;
+  border-left: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  transform: rotate(-45deg);
+}
+.tour-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.tour-dialog-foot .price { font-size: 1.4rem; }
+
+/* ---------- Галерея ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  grid-auto-flow: dense;
+  gap: 16px;
+  list-style: none;
+}
+.gallery-item--big  { grid-column: span 2; grid-row: span 2; }
+.gallery-item--big img { object-position: 35% 75%; }   /* в узкой ячейке держим в кадре стартовый стол */
+.gallery-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  text-align: left;
+}
+.gallery-btn picture,
+.gallery-btn img { width: 100%; height: 100%; }
+.gallery-btn img { object-fit: cover; transition: transform 1s var(--ease-out); }
+.gallery-btn:hover img,
+.gallery-btn:focus-visible img { transform: scale(1.08); }
+.gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 2px;
+  padding: 40px 16px 14px;
+  background: linear-gradient(to top, rgba(5, 7, 20, .85), transparent);
+  color: #fff;
+  transform: translateY(35%);
+  opacity: 0;
+  transition: transform .5s var(--ease-out), opacity .5s;
+}
+.gallery-caption b { font-size: .95rem; line-height: 1.3; }
+.gallery-caption small { font-size: .75rem; opacity: .75; }
+.gallery-btn:hover .gallery-caption,
+.gallery-btn:focus-visible .gallery-caption { transform: none; opacity: 1; }
+
+/* ---------- Просмотр фото ---------- */
+.lightbox .modal-backdrop { background: rgba(3, 4, 12, .9); }
+.lightbox-dialog {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 1200px);
+  height: 100%;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+}
+.lightbox-figure {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 0;
+  max-width: 100%;
+  transform: scale(.94);
+  transition: transform .5s var(--ease-spring);
+  touch-action: pan-y;
+}
+.lightbox.is-open .lightbox-figure { transform: none; }
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  max-height: calc(100dvh - 160px);
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+  transition: opacity .35s, transform .45s var(--ease-out);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lightbox-figure img.is-switching { opacity: 0; transform: translateX(var(--dir, 0)); }
+.lightbox-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 14px;
+  color: #fff;
+  text-align: center;
+}
+.lightbox-figure figcaption span { font-size: .85rem; color: rgba(255, 255, 255, .65); }
+.lightbox-counter { font-variant-numeric: tabular-nums; }
+
+.lightbox .icon-btn { color: #fff; border-color: rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); }
+.lightbox .icon-btn:hover { border-color: #fff; }
+.lightbox-close { position: absolute; top: 0; right: 0; z-index: 2; }
+.lightbox-nav { position: absolute; top: 50%; z-index: 2; width: 50px; height: 50px; margin-top: -40px; }
+.lightbox-nav--prev { left: 0; }
+.lightbox-nav--next { right: 0; }
+.lightbox-nav--prev:hover { transform: translateX(-3px); }
+.lightbox-nav--next:hover { transform: translateX(3px); }
+
+/* =========================================================
+   Адаптивность
+   ========================================================= */
+@media (max-width: 1100px) {
+  .tour-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-toolbar { grid-template-columns: 1fr 1fr; }
+  .catalog-toolbar .chips { grid-column: 1 / -1; }
+  .catalog-budget { justify-self: start; max-width: none; }
+  .catalog-sort { justify-self: end; }
+  .gallery { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; }
+}
+
+@media (max-width: 768px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  .gallery-item--big { grid-row: span 1; }
+  .gallery-caption { transform: none; opacity: 1; padding-top: 30px; }
+  .lightbox-nav { top: auto; bottom: 0; margin-top: 0; }
+  .lightbox-figure { padding-bottom: 64px; }
+}
+
+@media (max-width: 640px) {
+  .tour-grid { grid-template-columns: 1fr; }
+  .catalog-toolbar { grid-template-columns: 1fr; padding: 16px; }
+  .catalog-toolbar .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+  .catalog-toolbar .chips::-webkit-scrollbar { display: none; }
+  .catalog-sort, .catalog-sort select { width: 100%; }
+  .tour-dialog-facts { grid-template-columns: 1fr 1fr; }
+  .tour-included { grid-template-columns: 1fr; }
+  .tour-dialog-foot .btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .gallery { grid-auto-rows: 140px; gap: 10px; }
+  .gallery-caption small { display: none; }
+  .gallery-caption { padding: 24px 10px 10px; }
+  .gallery-caption b { font-size: .8rem; }
+}
