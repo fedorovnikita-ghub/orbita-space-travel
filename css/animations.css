@@ -1,0 +1,133 @@
+/* =========================================================
+   ORBITA — animations.css
+   Ключевые кадры, появление при прокрутке, анимация текста
+   ========================================================= */
+
+/* ---------- Появление элементов при прокрутке ----------
+   Скрываем только при включённом JS (класс .js ставит theme-init.js),
+   чтобы без скриптов контент оставался видимым. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .9s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal="left"]  { transform: translateX(-56px); }
+.js [data-reveal="right"] { transform: translateX(56px); }
+.js [data-reveal="zoom"]  { transform: scale(.92); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Анимация заголовка: слова выезжают снизу ---------- */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+}
+.word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: word-up 1s var(--ease-out) forwards;
+  animation-delay: calc(var(--w, 0) * 90ms + 250ms);
+}
+
+/* Градиентный «переливающийся» текст */
+.accent-text:not(:has(.word)),
+.accent-text .word-inner {
+  background: linear-gradient(90deg, var(--accent), var(--violet), var(--teal), var(--accent));
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: word-up 1s var(--ease-out) forwards, gradient-shift 8s linear infinite;
+  animation-delay: calc(var(--w, 0) * 90ms + 250ms), 0s;
+}
+.accent-text:not(:has(.word)) { animation: gradient-shift 8s linear infinite; }
+
+/* ---------- Ключевые кадры ---------- */
+@keyframes word-up { to { transform: translateY(0); } }
+
+@keyframes gradient-shift {
+  from { background-position: 0% 50%; }
+  to   { background-position: 300% 50%; }
+}
+
+@keyframes nebula-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(6vmax, 4vmax) scale(1.12); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50%      { opacity: .9;  transform: scale(1.08); }
+}
+
+@keyframes planet-spin { to { transform: translateX(-400px); } }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes flame {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: .95; }
+  50%      { transform: scaleY(1.25) scaleX(.88); opacity: .8; }
+}
+
+@keyframes wobble {
+  0%, 100% { rotate: 177deg; }
+  50%      { rotate: 183deg; }
+}
+
+@keyframes bump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.22) rotate(-6deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes stamp-press {
+  0%   { transform: scale(2.2) rotate(-30deg); opacity: 0; }
+  60%  { transform: scale(.9) rotate(-8deg);  opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg);  opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .3; transform: scale(.7); }
+}
+
+@keyframes tick {
+  from { transform: translateY(-40%); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes scroll-dot {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes orbit-dash { to { stroke-dashoffset: -200; } }
+
+/* ---------- Плавная смена темы (View Transitions API) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Уважение к настройке «уменьшить движение» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
